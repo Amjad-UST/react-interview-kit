@@ -1,10 +1,11 @@
 import './App.css'
-import NotificationToaster from "./components/NotificationToaster";
+import Toast from "./components/toast";
+
 function App() {
 
   return (
     <>
-      <NotificationToaster timeduration={3000}/>
+      <Toast timeduration={3000}/>
     </>
   )
 }

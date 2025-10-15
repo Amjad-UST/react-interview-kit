@@ -2,7 +2,7 @@ import { render, screen, fireEvent} from '@testing-library/react';
 import { describe, it, expect} from 'vitest';
 import NotificationToaster from './NotificationToaster';
 
-describe('NotificationToaster', () => {
+describe('Toaster', () => {
   it('shows toast on click of success button', () => {
     render(<NotificationToaster timeduration={3000} />);
     const successButton = screen.getByText('Success');
