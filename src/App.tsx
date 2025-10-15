@@ -1,10 +1,10 @@
 import './App.css'
-
+import NotificationToaster from "./components/NotificationToaster";
 function App() {
 
   return (
     <>
-      <h1>React Interview Kit</h1>
+      <NotificationToaster timeduration={3000}/>
     </>
   )
 }
