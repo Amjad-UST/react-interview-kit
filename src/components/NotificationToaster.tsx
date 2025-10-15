@@ -6,7 +6,6 @@ interface ToastProps{
     timeduration:number
 }
 const NotificationToaster:React.FC<ToastProps>=({timeduration})=>{
-    console.log(timeduration);
 const [toasts, setToasts] = useState<Toast[]>([])
 
 const showToast= (message: string, 
