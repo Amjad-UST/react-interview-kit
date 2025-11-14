@@ -1,0 +1,26 @@
+.toaster-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10000;
+    width: 30%;
+}
+
+.toast-content {
+    position: relative;
+    padding: 1rem;
+}
+
+.toast-content-info {
+    background-color: #2196f3;
+}
+
+.toast-content-success {
+    background-color: #4caf50;
+}
+
+
+.toast-content-error {
+    background-color: #f44336;
+
+}
