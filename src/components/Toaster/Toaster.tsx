@@ -1,6 +1,7 @@
+import { createPortal } from "react-dom";
 import "./Toaster.css"
 
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 type toastInfoType = 'info' | 'success' | 'error'
 
@@ -9,26 +10,33 @@ interface ToasterProps {
     type: toastInfoType;
     title: string;
     children?: ReactNode;
-    onClose?: () => void;
+    onClose: () => void;
+    timeout?: number;
 }
 
-const Toaster: React.FC<ToasterProps> = ({ showToast, type, title, children }) => {
+const Toaster: React.FC<ToasterProps> = ({ showToast, type, title, children, onClose, timeout=5000 }) => {
+    useEffect(() => {
+        if (!showToast) return;
 
+        const timer = setTimeout(() => {
+            onClose?.();
+        }, timeout);
+
+        return () => clearTimeout(timer);
+    }, [showToast]);
 
     if (!showToast) {
         return null;
     }
-
-
-    return (
-
-        <div data-testid="toaster-container" className="toaster-container">
-            <div className={`toast-content toast-content-${type}`}>
-                <h2>{title}</h2>
-                {children}
-            </div>
+    const container = document.getElementById("toaster-container");
+    if (!container) return null;
+    return createPortal(
+        <div className={`toast-content toast-content-${type}`}>
+            <h4>{title}</h4>
+            {children}
         </div>
-    )
+        , container)
+
 }
 
 export default Toaster;
