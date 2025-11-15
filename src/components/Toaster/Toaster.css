@@ -1,39 +1,35 @@
-#toaster-container {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    z-index: 10000;
-    width: 25%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+.toaster-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10000;
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .toast-content {
-    padding: 1rem;
-    height: 2rem;
-    border-radius: 25px;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    word-wrap: break-word;
-    justify-content: center;
-    text-align: left;
-   
+  padding: 1rem;
+  height: 1.25rem;
+  border-radius: 5px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  word-wrap: break-word;
+  justify-content: center;
+  text-align: left;
 }
 
-
 .toast-content-info {
-    background-color: #2196f3;
+  background-color: #2196f3;
 }
 
 .toast-content-success {
-    background-color: #4caf50;
+  background-color: #4caf50;
 }
 
-
 .toast-content-error {
-    background-color: #f44336;
-
+  background-color: #f44336;
 }

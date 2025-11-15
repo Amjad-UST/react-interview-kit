@@ -1,30 +1,32 @@
-import { useState } from 'react';
-import './App.css'
+import './App.css';
+import { useToastManager } from './hooks/useToastManager';
 import Toaster from './components/Toaster/Toaster';
-
 function App() {
-
-  const [showInfoToast, setShowInfoToast] = useState<boolean>(false);
-  const [showSuccessToast, setShowSuccessToast] = useState<boolean>(false);
-  const [showErrorToast, setShowErrorToast] = useState<boolean>(false);
-
+  const { toasts, addToast } = useToastManager();
   return (
     <>
       <h2>React Reusable Toaster Component</h2>
-      
-        <button aria-label="info-button" onClick={() => setShowInfoToast(true)}>Info Toast</button>
-        <Toaster showToast={showInfoToast} type="info" title="This is an Info Toast" onClose={() => setShowInfoToast(false)}></Toaster>
-
-     
-        <button aria-label="success-button" onClick={() => setShowSuccessToast(true)}>Success Toast</button>
-        <Toaster showToast={showSuccessToast} type="success" title="This is Success Toast" onClose={() => setShowSuccessToast(false)}></Toaster>
-      
-
-        <button aria-label="error-button" onClick={() => setShowErrorToast(true)}>Error Toast</button>
-        <Toaster showToast={showErrorToast} type="error" title="This is Error Toast" onClose={() => setShowErrorToast(false)}></Toaster>
-      
+      <button
+        aria-label="info-button"
+        onClick={() => addToast('info', 'This is an info toast')}
+      >
+        Info Toast
+      </button>
+      <button
+        aria-label="success-button"
+        onClick={() => addToast('success', 'This is success toast')}
+      >
+        Success Toast
+      </button>
+      <button
+        aria-label="error-button"
+        onClick={() => addToast('error', 'This is error toast')}
+      >
+        Error Toast
+      </button>
+      <Toaster toasts={toasts} />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
