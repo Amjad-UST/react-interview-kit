@@ -1,4 +1,4 @@
-# Reusable Reusable Toaster Component
+# Reusable Toaster Component
 
 
 https://github.com/user-attachments/assets/67311cde-8065-4065-8d05-d7594e0fbcf8
