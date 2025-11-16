@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { ToastType, ToastItem } from '../types/toast';
+import { TOASTER_CONSTANTS } from '../constants/constants';
 
 export const createToast = (
   id: string,
@@ -22,7 +23,7 @@ export function useToastManager() {
     type: ToastType,
     title: string,
     children?: ReactNode,
-    timeout: number = 5000,
+    timeout: number = TOASTER_CONSTANTS.DEFAULT_TIMEOUT,
   ) => {
     const toastId = crypto.randomUUID();
     const toast = createToast(toastId, type, title, children, timeout);
@@ -32,8 +33,8 @@ export function useToastManager() {
       removeToast(toast.id);
     }, timeout);
   };
-  const removeToast = (id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+  const removeToast = (toastId: string) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== toastId));
   };
   return {
     toasts,

@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { useToastManager } from './useToastManager';
+import { TOASTER_CONSTANTS } from '../constants/constants';
 
 describe('useToastManager hook test cases', () => {
   it('should initiaize with empty toasts', () => {
@@ -45,7 +46,7 @@ describe('useToastManager hook test cases', () => {
     expect(result.current.toasts.length).toBe(0);
   });
 
-  it('should auto dismiss toasts automatically after the default timeout of 3 seconds', () => {
+  it('should auto dismiss toasts automatically after the default timeout', () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useToastManager());
     act(() => {
@@ -53,7 +54,7 @@ describe('useToastManager hook test cases', () => {
     });
     expect(result.current.toasts.length).toBe(1);
     act(() => {
-      vi.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(TOASTER_CONSTANTS.DEFAULT_TIMEOUT);
     });
     expect(result.current.toasts.length).toBe(0);
   });

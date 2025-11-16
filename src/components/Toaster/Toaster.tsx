@@ -11,7 +11,7 @@ const Toaster: React.FC<ToasterProps> = ({ toasts }) => {
           className={`toast-content toast-content-${toast.type}`}
         >
           <strong>{toast.title}</strong>
-          {toast.children && toast.children}
+          {toast?.children}
         </div>
       ))}
     </div>
