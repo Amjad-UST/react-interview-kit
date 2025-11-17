@@ -13,19 +13,35 @@ vi.mock('./hooks/useToastManager', () => {
 });
 
 import { useToastManager } from './hooks/useToastManager';
+import { TOAST_TYPE } from './constants/constants';
+
+const testCases = [
+  {
+    buttonName: 'info-button',
+    type: TOAST_TYPE.INFO,
+    message: 'This is an info toast',
+  },
+  {
+    buttonName: 'success-button',
+    type: TOAST_TYPE.SUCCESS,
+    message: 'This is success toast',
+  },
+  {
+    buttonName: 'error-button',
+    type: TOAST_TYPE.ERROR,
+    message: 'This is error toast',
+  },
+];
 
 describe('App', () => {
   it('renders the App component with 3 buttons', () => {
     render(<App />);
     expect(screen.getByTestId('toaster-container')).toBeInTheDocument();
-    const infoButton = screen.getByRole('button', { name: 'info-button' });
-    expect(infoButton).toBeInTheDocument();
-    const successButton = screen.getByRole('button', {
-      name: 'success-button',
+    testCases.forEach(({ buttonName }) => {
+      expect(
+        screen.getByRole('button', { name: buttonName }),
+      ).toBeInTheDocument();
     });
-    expect(successButton).toBeInTheDocument();
-    const errorButton = screen.getByRole('button', { name: 'error-button' });
-    expect(errorButton).toBeInTheDocument();
   });
 
   it('clicking on each button should call the addToast method and show toast notification', () => {
@@ -41,19 +57,10 @@ describe('App', () => {
 
     render(<App />);
     expect(screen.getByTestId('toaster-container')).toBeInTheDocument();
-    const infoButton = screen.getByRole('button', { name: 'info-button' });
-    fireEvent.click(infoButton);
-    expect(mockAddToast).toHaveBeenCalledWith('info', 'This is an info toast');
-    const successButton = screen.getByRole('button', {
-      name: 'success-button',
+    testCases.forEach(({ buttonName, type, message }) => {
+      const button = screen.getByRole('button', { name: buttonName });
+      fireEvent.click(button);
+      expect(mockAddToast).toHaveBeenCalledWith(type, message);
     });
-    fireEvent.click(successButton);
-    expect(mockAddToast).toHaveBeenCalledWith(
-      'success',
-      'This is success toast',
-    );
-    const errorButton = screen.getByRole('button', { name: 'error-button' });
-    fireEvent.click(errorButton);
-    expect(mockAddToast).toHaveBeenCalledWith('error', 'This is error toast');
   });
 });

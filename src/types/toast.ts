@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-
-export type ToastType = 'info' | 'success' | 'error';
-
+import type { TOAST_TYPE } from '../constants/constants';
+export type ToastType = (typeof TOAST_TYPE)[keyof typeof TOAST_TYPE];
 export interface ToastItem {
   id: string;
   type: ToastType;
